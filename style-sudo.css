@@ -1,0 +1,100 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7fb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+h1 {
+  margin-bottom: 16px;
+}
+
+.controls {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #4c8bf5;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#message {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+#sudoku-container {
+  display: grid;
+  grid-template-columns: repeat(9, 40px);
+  grid-template-rows: repeat(9, 40px);
+  gap: 0;
+  border: 3px solid #333;
+  background: white;
+}
+
+/* 各マス */
+.sudoku-cell {
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-size: 18px;
+  outline: none;
+}
+
+/* 3x3 ブロックの太線 */
+.sudoku-cell:nth-child(3n + 1) {
+  border-left-width: 2px;
+}
+
+.sudoku-cell:nth-child(9n) {
+  border-right-width: 2px;
+}
+
+.sudoku-cell {
+  border-top-width: 1px;
+}
+
+.sudoku-cell[row-border-top] {
+  border-top-width: 2px;
+}
+
+.sudoku-cell[row-border-bottom] {
+  border-bottom-width: 2px;
+}
+
+/* 問題として固定されたセル */
+.prefilled {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+/* 入力エラー */
+.error {
+  background: #ffe5e5 !important;
+}
+
+/* 正解時などの強調メッセージ */
+.success-message {
+  color: #1d7b3a;
+}
+
+.error-message {
+  color: #d64242;
+}
